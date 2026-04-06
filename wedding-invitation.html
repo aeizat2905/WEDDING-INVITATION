@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jemputan Perkahwinan | Amirul & Hafiza</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Great+Vibes&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #b8966e;
+    --gold-light: #d4b896;
+    --gold-dark: #8a6a44;
+    --cream: #fdf8f2;
+    --cream-dark: #f5ede0;
+    --green: #4a6741;
+    --green-light: #6b8f67;
+    --text: #3a2c1e;
+    --text-light: #7a6255;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #2d1f0f 0%, #1a130a 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 60px 20px;
+  }
+
+  /* Floral SVG decorations */
+  .floral-top {
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 600px;
+    opacity: 0.55;
+  }
+  .floral-bottom {
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%) rotate(180deg);
+    width: 100%;
+    max-width: 600px;
+    opacity: 0.55;
+  }
+  .floral-left {
+    position: absolute;
+    left: -30px; top: 50%;
+    transform: translateY(-50%);
+    height: 70%;
+    opacity: 0.3;
+  }
+  .floral-right {
+    position: absolute;
+    right: -30px; top: 50%;
+    transform: translateY(-50%) scaleX(-1);
+    height: 70%;
+    opacity: 0.3;
+  }
+
+  .bismillah {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--gold-light);
+    font-size: clamp(13px, 3vw, 16px);
+    letter-spacing: 2px;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+
+  .hero-tag {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 2;
+    opacity: 0;
+    animation: fadeUp 1s 0.5s forwards;
+  }
+
+  .hero-names {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    opacity: 0;
+    animation: fadeUp 1s 0.7s forwards;
+  }
+
+  .groom-name {
+    font-family: 'Great Vibes', cursive;
+    color: #fff;
+    font-size: clamp(52px, 12vw, 90px);
+    line-height: 1;
+    text-shadow: 0 2px 20px rgba(184,150,110,0.4);
+  }
+
+  .ampersand {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: clamp(28px, 6vw, 48px);
+    display: block;
+    line-height: 1.4;
+  }
+
+  .bride-name {
+    font-family: 'Great Vibes', cursive;
+    color: #fff;
+    font-size: clamp(52px, 12vw, 90px);
+    line-height: 1;
+    text-shadow: 0 2px 20px rgba(184,150,110,0.4);
+  }
+
+  .hero-date-wrap {
+    position: relative;
+    z-index: 2;
+    margin-top: 36px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    opacity: 0;
+    animation: fadeUp 1s 1s forwards;
+  }
+
+  .hero-line {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.6;
+  }
+
+  .hero-date {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--gold-light);
+    font-size: clamp(15px, 3.5vw, 20px);
+    letter-spacing: 1px;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    opacity: 0;
+    animation: fadeUp 1s 1.5s forwards;
+  }
+
+  .scroll-hint span {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.7;
+  }
+
+  .scroll-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: bounce 1.5s infinite;
+  }
+
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); opacity: 0.5; }
+    50% { transform: translateY(6px); opacity: 1; }
+  }
+
+  /* ── SECTIONS SHARED ── */
+  section {
+    padding: 70px 20px;
+  }
+
+  .section-inner {
+    max-width: 640px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .ornament {
+    color: var(--gold);
+    font-size: 22px;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 7vw, 42px);
+    font-weight: 300;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+
+  .section-body {
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--text-light);
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 10px auto 0;
+    max-width: 300px;
+  }
+  .divider-line { flex: 1; height: 1px; background: var(--gold-light); opacity: 0.5; }
+  .divider-diamond {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  /* ── BRIDE & GROOM ── */
+  .bg-section {
+    background: var(--cream-dark);
+  }
+
+  .couple-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 20px;
+    align-items: center;
+    margin-top: 40px;
+  }
+
+  .person-card { text-align: center; }
+
+  .person-avatar {
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    border: 2px solid var(--gold-light);
+    margin: 0 auto 16px;
+    background: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    color: var(--gold);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .person-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 5vw, 26px);
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .person-parents {
+    font-size: 12px;
+    color: var(--text-light);
+    line-height: 1.7;
+  }
+
+  .couple-and {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(36px, 10vw, 60px);
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  /* ── EVENT CARD ── */
+  .event-card {
+    background: #fff;
+    border: 1px solid var(--gold-light);
+    border-radius: 4px;
+    padding: 36px 28px;
+    margin-top: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .event-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .event-type {
+    display: inline-block;
+    background: var(--green);
+    color: #fff;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+
+  .event-date-big {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 10vw, 64px);
+    font-weight: 300;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .event-month-year {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .event-details { margin-top: 20px; }
+
+  .event-detail-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0e8dd;
+    text-align: left;
+  }
+  .event-detail-row:last-child { border-bottom: none; }
+
+  .event-icon {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--cream-dark);
+    border: 1px solid var(--gold-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .event-detail-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 3px;
+  }
+  .event-detail-value {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* ── COUNTDOWN ── */
+  .countdown-section { background: #1a130a; }
+  .countdown-section .section-title { color: #fff; }
+  .countdown-section .section-body { color: var(--gold-light); opacity: 0.8; }
+
+  .countdown-grid {
+    display: flex;
+    justify-content: center;
+    gap: clamp(12px, 4vw, 32px);
+    margin-top: 40px;
+    flex-wrap: wrap;
+  }
+
+  .countdown-block {
+    text-align: center;
+    min-width: 70px;
+  }
+
+  .countdown-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(44px, 10vw, 72px);
+    font-weight: 300;
+    color: #fff;
+    line-height: 1;
+    display: block;
+  }
+
+  .countdown-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 6px;
+    display: block;
+  }
+
+  .countdown-sep {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    color: var(--gold);
+    opacity: 0.4;
+    line-height: 1;
+    padding-top: 10px;
+  }
+
+  /* ── MAP SECTION ── */
+  .map-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--green);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    border-radius: 2px;
+    margin-top: 28px;
+    transition: background 0.3s;
+  }
+  .map-btn:hover { background: var(--green-light); }
+
+  /* ── RSVP ── */
+  .rsvp-section { background: var(--cream-dark); }
+
+  .rsvp-form {
+    margin-top: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    text-align: left;
+  }
+
+  .form-group label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--gold-light);
+    background: #fff;
+    border-radius: 2px;
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.3s;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+  }
+
+  .rsvp-btn {
+    background: var(--gold-dark);
+    color: #fff;
+    border: none;
+    padding: 16px;
+    font-family: 'Lato', sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    margin-top: 6px;
+    transition: background 0.3s;
+    width: 100%;
+  }
+
+  .rsvp-btn:hover { background: var(--gold); }
+
+  .rsvp-success {
+    display: none;
+    background: var(--green);
+    color: #fff;
+    padding: 18px;
+    border-radius: 2px;
+    text-align: center;
+    font-size: 14px;
+    margin-top: 10px;
+  }
+
+  /* ── WISHES ── */
+  .wishes-section { background: #fff; }
+
+  .wish-card {
+    background: var(--cream);
+    border-left: 3px solid var(--gold);
+    padding: 16px 20px;
+    margin-top: 16px;
+    text-align: left;
+    border-radius: 0 2px 2px 0;
+  }
+
+  .wish-name {
+    font-weight: 400;
+    font-size: 14px;
+    color: var(--gold-dark);
+    margin-bottom: 6px;
+  }
+
+  .wish-text {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  /* ── CLOSING ── */
+  .closing-section {
+    background: linear-gradient(180deg, #2d1f0f 0%, #1a130a 100%);
+    text-align: center;
+    padding: 80px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .closing-section .section-title { color: #fff; }
+  .closing-section .section-body { color: var(--gold-light); opacity: 0.8; }
+
+  .closing-names {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(36px, 9vw, 60px);
+    color: #fff;
+    margin: 20px 0 10px;
+    text-shadow: 0 2px 20px rgba(184,150,110,0.3);
+  }
+
+  .hashtag {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: clamp(16px, 4vw, 22px);
+    margin-top: 14px;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 480px) {
+    .couple-grid {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .couple-and { display: none; }
+    .person-avatar { width: 90px; height: 90px; }
+    .countdown-sep { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+  <!-- Decorative floral SVGs -->
+  <svg class="floral-top" viewBox="0 0 600 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g opacity="1">
+      <!-- Main arch -->
+      <path d="M300 200 Q200 120 100 60 Q50 30 0 20" stroke="#b8966e" stroke-width="1.2" fill="none"/>
+      <path d="M300 200 Q400 120 500 60 Q550 30 600 20" stroke="#b8966e" stroke-width="1.2" fill="none"/>
+      <!-- Leaves left -->
+      <ellipse cx="120" cy="75" rx="20" ry="9" transform="rotate(-35 120 75)" fill="#4a6741" opacity="0.7"/>
+      <ellipse cx="160" cy="50" rx="16" ry="7" transform="rotate(-50 160 50)" fill="#4a6741" opacity="0.6"/>
+      <ellipse cx="80" cy="95" rx="14" ry="6" transform="rotate(-20 80 95)" fill="#6b8f67" opacity="0.5"/>
+      <!-- Leaves right -->
+      <ellipse cx="480" cy="75" rx="20" ry="9" transform="rotate(35 480 75)" fill="#4a6741" opacity="0.7"/>
+      <ellipse cx="440" cy="50" rx="16" ry="7" transform="rotate(50 440 50)" fill="#4a6741" opacity="0.6"/>
+      <ellipse cx="520" cy="95" rx="14" ry="6" transform="rotate(20 520 95)" fill="#6b8f67" opacity="0.5"/>
+      <!-- Flowers left -->
+      <circle cx="100" cy="62" r="7" fill="#d4b896" opacity="0.9"/>
+      <circle cx="100" cy="62" r="3.5" fill="#b8966e"/>
+      <circle cx="140" cy="42" r="5" fill="#d4b896" opacity="0.8"/>
+      <circle cx="140" cy="42" r="2.5" fill="#b8966e"/>
+      <circle cx="65" cy="88" r="4" fill="#d4b896" opacity="0.7"/>
+      <!-- Flowers right -->
+      <circle cx="500" cy="62" r="7" fill="#d4b896" opacity="0.9"/>
+      <circle cx="500" cy="62" r="3.5" fill="#b8966e"/>
+      <circle cx="460" cy="42" r="5" fill="#d4b896" opacity="0.8"/>
+      <circle cx="460" cy="42" r="2.5" fill="#b8966e"/>
+      <circle cx="535" cy="88" r="4" fill="#d4b896" opacity="0.7"/>
+      <!-- Center top decoration -->
+      <circle cx="300" cy="10" r="5" fill="#b8966e" opacity="0.8"/>
+      <line x1="280" y1="10" x2="260" y2="10" stroke="#b8966e" stroke-width="1" opacity="0.5"/>
+      <line x1="320" y1="10" x2="340" y2="10" stroke="#b8966e" stroke-width="1" opacity="0.5"/>
+      <!-- Small dots -->
+      <circle cx="200" cy="100" r="2" fill="#b8966e" opacity="0.5"/>
+      <circle cx="220" cy="80" r="1.5" fill="#d4b896" opacity="0.4"/>
+      <circle cx="400" cy="100" r="2" fill="#b8966e" opacity="0.5"/>
+      <circle cx="380" cy="80" r="1.5" fill="#d4b896" opacity="0.4"/>
+    </g>
+  </svg>
+
+  <svg class="floral-bottom" viewBox="0 0 600 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g opacity="1">
+      <path d="M300 200 Q200 120 100 60 Q50 30 0 20" stroke="#b8966e" stroke-width="1.2" fill="none"/>
+      <path d="M300 200 Q400 120 500 60 Q550 30 600 20" stroke="#b8966e" stroke-width="1.2" fill="none"/>
+      <ellipse cx="120" cy="75" rx="20" ry="9" transform="rotate(-35 120 75)" fill="#4a6741" opacity="0.7"/>
+      <ellipse cx="160" cy="50" rx="16" ry="7" transform="rotate(-50 160 50)" fill="#4a6741" opacity="0.6"/>
+      <ellipse cx="480" cy="75" rx="20" ry="9" transform="rotate(35 480 75)" fill="#4a6741" opacity="0.7"/>
+      <ellipse cx="440" cy="50" rx="16" ry="7" transform="rotate(50 440 50)" fill="#4a6741" opacity="0.6"/>
+      <circle cx="100" cy="62" r="7" fill="#d4b896" opacity="0.9"/>
+      <circle cx="100" cy="62" r="3.5" fill="#b8966e"/>
+      <circle cx="500" cy="62" r="7" fill="#d4b896" opacity="0.9"/>
+      <circle cx="500" cy="62" r="3.5" fill="#b8966e"/>
+    </g>
+  </svg>
+
+  <p class="bismillah">﷽</p>
+  <span class="hero-tag">Dengan Penuh Kesyukuran</span>
+
+  <div class="hero-names">
+    <div class="groom-name">Amirul Hakimi Aeizat</div>
+    <span class="ampersand">&</span>
+    <div class="bride-name">Nur Hafiza</div>
+  </div>
+
+  <div class="hero-date-wrap">
+    <div class="hero-line"></div>
+    <span class="hero-date">Ahad, 3 Januari 2027</span>
+    <div class="hero-line"></div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Tatal ke bawah</span>
+    <div class="scroll-dot"></div>
+  </div>
+</section>
+
+<!-- ══════════ INVITATION TEXT ══════════ -->
+<section>
+  <div class="section-inner reveal">
+    <span class="ornament">✦</span>
+    <span class="section-label">Jemputan</span>
+    <h2 class="section-title">Bismillahirrahmanirrahim</h2>
+    <p class="section-body">
+      Dengan segala hormatnya, kami mempersilakan<br>
+      <strong style="color:var(--text); font-weight:400;">Tuan / Puan / Saudara / Saudari</strong><br><br>
+      hadir ke majlis perkahwinan putera dan puteri kami.<br>
+      Kehadiran anda amat kami hargai dan sanjungi.
+    </p>
+    <div class="divider" style="margin-top:28px;">
+      <div class="divider-line"></div>
+      <div class="divider-diamond"></div>
+      <div class="divider-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ BRIDE & GROOM ══════════ -->
+<section class="bg-section">
+  <div class="section-inner">
+    <span class="ornament reveal">❧</span>
+    <span class="section-label reveal">Pengantin</span>
+    <div class="couple-grid reveal">
+      <div class="person-card">
+        <div class="person-avatar">
+          <svg width="50" height="50" viewBox="0 0 50 50" fill="none">
+            <circle cx="25" cy="18" r="11" fill="#d4b896" opacity="0.5"/>
+            <ellipse cx="25" cy="42" rx="18" ry="12" fill="#d4b896" opacity="0.3"/>
+          </svg>
+        </div>
+        <p class="person-name">Amirul Hakimi Aeizat</p>
+        <p class="person-parents" style="color:var(--text-light); font-size:12px; margin-top:4px;">
+          Pengantin Lelaki<br>
+          <em>Putera kepada</em><br>
+          — Nama Bapa —<br>
+          & — Nama Ibu —
+        </p>
+      </div>
+      <div class="couple-and">&</div>
+      <div class="person-card">
+        <div class="person-avatar">
+          <svg width="50" height="50" viewBox="0 0 50 50" fill="none">
+            <circle cx="25" cy="18" r="11" fill="#d4b896" opacity="0.5"/>
+            <ellipse cx="25" cy="42" rx="18" ry="12" fill="#d4b896" opacity="0.3"/>
+          </svg>
+        </div>
+        <p class="person-name">Nur Hafiza</p>
+        <p class="person-parents" style="color:var(--text-light); font-size:12px; margin-top:4px;">
+          Pengantin Wanita<br>
+          <em>Puteri kepada</em><br>
+          — Nama Bapa —<br>
+          & — Nama Ibu —
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ EVENT DETAILS ══════════ -->
+<section>
+  <div class="section-inner reveal">
+    <span class="ornament">✦</span>
+    <span class="section-label">Majlis</span>
+    <h2 class="section-title">Butiran Majlis</h2>
+
+    <!-- Akad Nikah -->
+    <div class="event-card reveal">
+      <span class="event-type">Akad Nikah</span>
+      <div class="event-date-big">03</div>
+      <div class="event-month-year">Januari 2027 · Ahad</div>
+      <div class="event-details">
+        <div class="event-detail-row">
+          <div class="event-icon">🕐</div>
+          <div>
+            <div class="event-detail-label">Masa</div>
+            <div class="event-detail-value">9:00 Pagi</div>
+          </div>
+        </div>
+        <div class="event-detail-row">
+          <div class="event-icon">📍</div>
+          <div>
+            <div class="event-detail-label">Tempat</div>
+            <div class="event-detail-value">— Nama Masjid / Tempat —<br><span style="font-size:12px; color:var(--text-light);">— Alamat Penuh —</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Walimah -->
+    <div class="event-card reveal" style="margin-top:20px;">
+      <span class="event-type">Walimatul Urus</span>
+      <div class="event-date-big">03</div>
+      <div class="event-month-year">Januari 2027 · Ahad</div>
+      <div class="event-details">
+        <div class="event-detail-row">
+          <div class="event-icon">🕛</div>
+          <div>
+            <div class="event-detail-label">Masa</div>
+            <div class="event-detail-value">11:00 Pagi – 5:00 Petang</div>
+          </div>
+        </div>
+        <div class="event-detail-row">
+          <div class="event-icon">📍</div>
+          <div>
+            <div class="event-detail-label">Tempat</div>
+            <div class="event-detail-value">— Nama Tempat Majlis —<br><span style="font-size:12px; color:var(--text-light);">— Alamat Penuh —</span></div>
+          </div>
+        </div>
+        <div class="event-detail-row">
+          <div class="event-icon">🍽</div>
+          <div>
+            <div class="event-detail-label">Hidangan</div>
+            <div class="event-detail-value">— Jenis Hidangan —</div>
+          </div>
+        </div>
+      </div>
+      <a href="#" class="map-btn" id="mapBtn">
+        🗺 Buka Google Maps
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ COUNTDOWN ══════════ -->
+<section class="countdown-section">
+  <div class="section-inner reveal">
+    <span class="ornament" style="color:var(--gold);">✦</span>
+    <span class="section-label">Menghitung hari</span>
+    <h2 class="section-title">Lagi Berapa Hari?</h2>
+    <div class="countdown-grid">
+      <div class="countdown-block">
+        <span class="countdown-num" id="cd-days">--</span>
+        <span class="countdown-label">Hari</span>
+      </div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-block">
+        <span class="countdown-num" id="cd-hours">--</span>
+        <span class="countdown-label">Jam</span>
+      </div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-block">
+        <span class="countdown-num" id="cd-mins">--</span>
+        <span class="countdown-label">Minit</span>
+      </div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-block">
+        <span class="countdown-num" id="cd-secs">--</span>
+        <span class="countdown-label">Saat</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ DRESS CODE ══════════ -->
+<section>
+  <div class="section-inner reveal">
+    <span class="ornament">✦</span>
+    <span class="section-label">Kod Pakaian</span>
+    <h2 class="section-title">Dress Code</h2>
+    <div style="display:flex; gap:16px; justify-content:center; margin-top:28px; flex-wrap:wrap;">
+      <div style="background:var(--cream-dark); border:1px solid var(--gold-light); border-radius:4px; padding:24px 32px; text-align:center; min-width:140px;">
+        <div style="font-size:32px; margin-bottom:10px;">👔</div>
+        <div style="font-family:'Cormorant Garamond',serif; font-size:18px; color:var(--text);">Lelaki</div>
+        <div style="font-size:12px; color:var(--gold); margin-top:6px; letter-spacing:1px;">— Warna Tema —</div>
+      </div>
+      <div style="background:var(--cream-dark); border:1px solid var(--gold-light); border-radius:4px; padding:24px 32px; text-align:center; min-width:140px;">
+        <div style="font-size:32px; margin-bottom:10px;">👗</div>
+        <div style="font-family:'Cormorant Garamond',serif; font-size:18px; color:var(--text);">Wanita</div>
+        <div style="font-size:12px; color:var(--gold); margin-top:6px; letter-spacing:1px;">— Warna Tema —</div>
+      </div>
+    </div>
+    <p class="section-body" style="margin-top:20px; font-size:13px;">
+      Sila patuhi kod pakaian yang telah ditetapkan.<br>Terima kasih atas kerjasama anda.
+    </p>
+  </div>
+</section>
+
+<!-- ══════════ RSVP ══════════ -->
+<section class="rsvp-section">
+  <div class="section-inner reveal">
+    <span class="ornament">✉</span>
+    <span class="section-label">Maklum Balas</span>
+    <h2 class="section-title">Sahkan Kehadiran</h2>
+    <p class="section-body">Mohon sahkan kehadiran anda sebelum <strong style="color:var(--text);">25 Disember 2026</strong>.</p>
+    <form class="rsvp-form" id="rsvpForm" onsubmit="submitRSVP(event)">
+      <div class="form-group">
+        <label>Nama Penuh</label>
+        <input type="text" placeholder="Masukkan nama anda" required>
+      </div>
+      <div class="form-group">
+        <label>No. Telefon</label>
+        <input type="tel" placeholder="0xx-xxxxxxx">
+      </div>
+      <div class="form-group">
+        <label>Kehadiran</label>
+        <select required>
+          <option value="">Pilih...</option>
+          <option value="ya">✅ Ya, saya hadir</option>
+          <option value="tidak">❌ Maaf, tidak dapat hadir</option>
+          <option value="mungkin">🤔 Mungkin hadir</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Bilangan Tetamu</label>
+        <select>
+          <option value="1">1 orang</option>
+          <option value="2">2 orang</option>
+          <option value="3">3 orang</option>
+          <option value="4">4 orang</option>
+          <option value="5+">5 orang ke atas</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Ucapan (pilihan)</label>
+        <textarea rows="3" placeholder="Tinggalkan ucapan untuk pengantin..."></textarea>
+      </div>
+      <button type="submit" class="rsvp-btn">Hantar Maklum Balas</button>
+    </form>
+    <div class="rsvp-success" id="rsvpSuccess">
+      ✨ Terima kasih! Maklum balas anda telah diterima. Kami menanti kehadiran anda!
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ WISHES ══════════ -->
+<section class="wishes-section">
+  <div class="section-inner reveal">
+    <span class="ornament">💌</span>
+    <span class="section-label">Ucapan</span>
+    <h2 class="section-title">Ucapan Tahniah</h2>
+    <div id="wishesList">
+      <div class="wish-card">
+        <div class="wish-name">Keluarga Ahmad</div>
+        <div class="wish-text">Tahniah kepada pengantin berdua! Semoga bahagia hingga ke jannah. Aamiin 🤲</div>
+      </div>
+      <div class="wish-card">
+        <div class="wish-name">Kawan-kawan SMKBM</div>
+        <div class="wish-text">Congrats! Semoga rumah tangga korang diberkati Allah selalu. Happy wedding! 💒</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CONTACT ══════════ -->
+<section style="background:var(--cream-dark);">
+  <div class="section-inner reveal">
+    <span class="ornament">📞</span>
+    <span class="section-label">Hubungi Kami</span>
+    <h2 class="section-title">Sebarang Pertanyaan?</h2>
+    <p class="section-body" style="margin-bottom:24px;">Sila hubungi wali majlis jika ada sebarang pertanyaan.</p>
+    <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+      <a href="tel:+60100000000" style="display:inline-flex; align-items:center; gap:8px; background:var(--green); color:#fff; text-decoration:none; font-size:13px; padding:12px 22px; border-radius:2px; letter-spacing:1px;">
+        📞 — Nama Wali —
+      </a>
+      <a href="https://wa.me/60100000000" target="_blank" style="display:inline-flex; align-items:center; gap:8px; background:#25D366; color:#fff; text-decoration:none; font-size:13px; padding:12px 22px; border-radius:2px; letter-spacing:1px;">
+        💬 WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CLOSING ══════════ -->
+<section class="closing-section">
+  <div class="section-inner reveal" style="position:relative; z-index:2;">
+    <span class="section-label">Terima Kasih</span>
+    <h2 class="section-title">Dari Kami</h2>
+    <div class="closing-names">Amirul & Hafiza</div>
+    <p class="section-body" style="margin-top:16px;">
+      Kehadiran anda adalah hadiah terbesar buat kami.<br>
+      Semoga Allah memberkati dan merahmati kita semua.
+    </p>
+    <div class="hashtag">#AmirulHafiza2027</div>
+    <div class="divider" style="margin-top:30px; max-width:200px;">
+      <div class="divider-line" style="background:var(--gold); opacity:0.4;"></div>
+      <div class="divider-diamond"></div>
+      <div class="divider-line" style="background:var(--gold); opacity:0.4;"></div>
+    </div>
+    <p style="color:var(--gold); opacity:0.4; font-size:11px; letter-spacing:2px; margin-top:20px;">
+      با رکة الله
+    </p>
+  </div>
+</section>
+
+<script>
+  // ── Countdown ──
+  function updateCountdown() {
+    const target = new Date('2027-01-03T09:00:00+08:00');
+    const now = new Date();
+    const diff = target - now;
+    if (diff <= 0) {
+      document.getElementById('cd-days').textContent = '00';
+      document.getElementById('cd-hours').textContent = '00';
+      document.getElementById('cd-mins').textContent = '00';
+      document.getElementById('cd-secs').textContent = '00';
+      return;
+    }
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('cd-days').textContent  = String(d).padStart(2,'0');
+    document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-mins').textContent  = String(m).padStart(2,'0');
+    document.getElementById('cd-secs').textContent  = String(s).padStart(2,'0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // ── Scroll reveal ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ── RSVP ──
+  function submitRSVP(e) {
+    e.preventDefault();
+    document.getElementById('rsvpForm').style.display = 'none';
+    document.getElementById('rsvpSuccess').style.display = 'block';
+  }
+</script>
+</body>
+</html>
